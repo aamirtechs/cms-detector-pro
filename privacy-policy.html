@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy - CMS Detector Pro</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Georgia, 'Times New Roman', serif; background: #f7f5ef; color: #1c2733; line-height: 1.65; }
+  header { background: #0b1f3a; color: #fff; padding: 40px 20px 30px; text-align: center; border-bottom: 4px solid #d4a72c; }
+  header h1 { margin: 0 0 6px; font-size: 30px; }
+  header p { margin: 0; color: #cfd9e6; font-size: 15px; }
+  main { max-width: 760px; margin: 0 auto; padding: 28px 20px 60px; }
+  h2 { color: #0b1f3a; font-size: 21px; margin: 30px 0 8px; border-bottom: 2px solid #d4a72c; padding-bottom: 4px; }
+  p, li { font-size: 16px; }
+  ul { padding-left: 22px; }
+  .short { background: #fff; border: 1px solid #e3ddcb; border-left: 5px solid #d4a72c; padding: 14px 18px; border-radius: 6px; }
+  footer { text-align: center; color: #5a6a7d; font-size: 14px; padding: 0 20px 40px; }
+  a { color: #0b5cad; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Privacy Policy</h1>
+  <p>CMS Detector Pro, a Chrome extension by AamirTechs</p>
+</header>
+<main>
+  <p><strong>Effective date:</strong> December 1, 2026<br>
+  <strong>Developer:</strong> AamirTechs (Amir Hussain)<br>
+  <strong>Contact:</strong> reach@aamirtechs.com</p>
+
+  <p>CMS Detector Pro identifies the content management system (CMS) behind the website in the current tab. This policy explains exactly what the extension accesses, what it stores, and what it never does.</p>
+
+  <h2>The short version</h2>
+  <p class="short">CMS Detector Pro collects no personal data, sends nothing anywhere, and has no servers, no analytics, and no tracking. All detection runs locally in your browser. The extension makes no network requests of its own.</p>
+
+  <h2>What the extension accesses on pages you visit</h2>
+  <p>To identify a site's CMS, the extension reads technical fingerprints that the page already exposes to any visitor, including:</p>
+  <ul>
+    <li>Markup patterns in the page HTML, such as the meta generator tag and CMS-specific class names or element structures.</li>
+    <li>URLs of scripts and assets the page loads, such as /wp-content/ paths.</li>
+    <li>The presence of JavaScript globals the CMS sets, such as window.Shopify.</li>
+    <li>HTTP response headers sent by the site, such as X-Generator.</li>
+    <li>Cookie names only. The extension reads the names of cookies a site sets (for example, a cookie named wordpress_logged_in_) because the name itself is a CMS fingerprint. It never reads cookie values.</li>
+  </ul>
+  <p>The extension does not read page text for any other purpose, and it never reads passwords, form inputs, payment details, or the contents of your accounts on any site.</p>
+
+  <h2>What the extension stores, and where</h2>
+  <p>Everything is stored only on your own device, in Chrome's extension storage:</p>
+  <ul>
+    <li><strong>Per-tab result (session storage):</strong> the detection result for each open tab, so the popup and toolbar icon can show it. This is deleted automatically when the tab is closed.</li>
+    <li><strong>Scan history (local storage):</strong> the most recent 50 scanned sites. Each entry holds the site's domain, the page URL, the detected CMS name and version, a confidence score, and the date and time of the scan. History powers the report view and lets the extension notice when a site has migrated to a different CMS since your last visit.</li>
+  </ul>
+  <p>No data is copied to any server. There is no account, no sign-in, and no sync. Uninstalling the extension deletes all of its stored data.</p>
+
+  <h2>What the extension never does</h2>
+  <ul>
+    <li>It never transmits your browsing data, scan results, or any other information to the developer or to any third party.</li>
+    <li>It contains no analytics, advertising, or tracking code.</li>
+    <li>It never sells or shares data. There is nothing to sell or share, because nothing leaves your device.</li>
+    <li>It never reads cookie values.</li>
+  </ul>
+
+  <h2>Your controls</h2>
+  <ul>
+    <li>Clear your scan history at any time from the Clear history button on the extension's report page.</li>
+    <li>Export is in your hands only: the popup can copy a short text summary to your clipboard, and the report page can download a JSON report file. Both happen only when you click them, and both stay on your device.</li>
+    <li>Remove the extension at any time from chrome://extensions, which deletes everything it stored.</li>
+  </ul>
+
+  <h2>Permissions, in plain words</h2>
+  <ul>
+    <li><strong>activeTab, tabs, and scripting:</strong> to run detection on the page you are viewing and to show the result for the right tab.</li>
+    <li><strong>Host permission for all sites:</strong> CMS detection only works if the extension can read the fingerprints of whatever site you visit. It reads them locally and sends them nowhere.</li>
+    <li><strong>webRequest:</strong> to read response headers, which are one of the detection signals. Headers are used locally and are never stored beyond the tab's session or sent anywhere.</li>
+    <li><strong>storage:</strong> to keep the per-tab result and the on-device scan history described above.</li>
+  </ul>
+
+  <h2>Changes to this policy</h2>
+  <p>If a future version changes how data is handled, this page will be updated before that version is published, and the effective date above will change.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy: reach@aamirtechs.com</p>
+</main>
+<footer>Built by AamirTechs. Source: github.com/aamirtechs/cms-detector-pro</footer>
+</body>
+</html>
