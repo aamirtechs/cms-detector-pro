@@ -88,3 +88,22 @@ Icons are clean branded letter-marks in each CMS's brand colour, generated for a
 ## Privacy
 
 CMS Detector Pro collects no personal data and makes no network requests. Detection runs locally in the browser; the only storage is a per-tab result for the session and a scan history of the last 50 sites kept on your own device, clearable from the report page. Full policy: [PRIVACY.md](PRIVACY.md) or https://aamirtechs.github.io/cms-detector-pro/privacy-policy.html
+
+## Use the detector library in your own app
+
+The same engine that powers this extension is packaged as a zero-dependency Node library under `npm/` in this repo (package name `cms-detector`, not yet published to npm; publishing is a maintainer step).
+
+```bash
+npm install cms-detector
+```
+
+```js
+const { detectFromHtml, detectCMS, parseHeaders } = require('cms-detector');
+
+const result = detectFromHtml('<meta name="generator" content="WordPress 6.7.2">'
+  + '<link href="https://example.com/wp-content/themes/flavour/style.css">');
+console.log(result.detected.slug); // 'wordpress'
+console.log(result.detected.version); // '6.7.2'
+```
+
+See `npm/README.md` for the full API: `detectCMS` for snapshot based detection, `detectFromHtml` for raw HTML, and `parseHeaders` for HTTP response header analysis. Run its tests with `npm test` inside the `npm/` folder.
