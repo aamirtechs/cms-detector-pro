@@ -6,11 +6,12 @@ https://aamirtechs.github.io/cms-detector-pro/privacy-policy.html
 
 ## Privacy practices answers (store dashboard)
 
-- Single purpose: Identify the content management system (CMS) and key
-  technologies behind the website in the current tab, with the evidence for
-  the verdict.
+- Single purpose: Identify the content management system (CMS), AI builder
+  fingerprints and key technologies behind the website in the current tab,
+  with the evidence for the verdict.
 - Data collected: none leaves the device. The extension stores a local scan
-  history (domain, URL, detected CMS, version, confidence, timestamp) on the
+  history (domain, URL, detected CMS, version, confidence, AI verdict,
+  timestamp) on the
   user's device only, for the report view and migration detection. No data is
   transmitted, sold, or shared. No analytics.
 - Data use certification: data is not sold, not used for unrelated purposes,
@@ -26,7 +27,7 @@ https://aamirtechs.github.io/cms-detector-pro/privacy-policy.html
   fingerprints (markup, asset URLs, JavaScript globals) locally.
 - storage: Stores the per-tab result for the session and a local scan
   history of the last 50 sites (domain, URL, detected CMS, version,
-  confidence, timestamp) on the user's device only, for the report view and
+  confidence, AI verdict, timestamp) on the user's device only, for the report view and
   CMS migration detection. Nothing is transmitted.
 - webRequest: Reads HTTP response headers (for example X-Generator and
   platform headers), which are one of the CMS detection signals. Headers are

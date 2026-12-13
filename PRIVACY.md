@@ -5,7 +5,7 @@ Developer: AamirTechs (Amir Hussain)
 Contact: reach@aamirtechs.com
 
 CMS Detector Pro is a Chrome extension that identifies the content management
-system (CMS) behind the website in the current tab. This policy explains
+system (CMS) and AI builder fingerprints behind the website in the current tab. This policy explains
 exactly what the extension accesses, what it stores, and what it never does.
 
 ## The short version
@@ -41,7 +41,7 @@ Everything is stored only on your own device, in Chrome's extension storage:
   when the tab is closed.
 - Scan history (local storage): the most recent 50 scanned sites. Each entry
   holds the site's domain, the page URL, the detected CMS name and version,
-  a confidence score, and the date and time of the scan. History powers the
+  confidence scores, the AI builder verdict, and the date and time of the scan. History powers the
   report view and lets the extension notice when a site has migrated to a
   different CMS since your last visit.
 

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CMS Detector Pro - Check any website URL</title>
+  <meta name="description" content="Paste a website URL to detect its CMS, e-commerce platform and AI builder fingerprints, with evidence and confidence. Supports WordPress, Shopify, Big Cartel, Wix, Lovable, Claude, ChatGPT and more.">
+  <link rel="canonical" href="https://aamirtechs.github.io/cms-detector-pro/">
+  <meta property="og:title" content="CMS Detector Pro - Check any website URL">
+  <meta property="og:description" content="Detect the CMS and AI builder behind a website, with evidence you can audit.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aamirtechs.github.io/cms-detector-pro/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23312e81'/%3E%3Ccircle cx='27' cy='27' r='13' fill='none' stroke='white' stroke-width='6'/%3E%3Cpath d='M37 37 L50 50' stroke='%237dd3fc' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="web/checker.css">
+</head>
+<body>
+  <header class="hero">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span><span>CMS Detector <b>Pro</b></span></a>
+      <div class="nav-links">
+        <a href="#how">How it works</a>
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="https://github.com/aamirtechs/cms-detector-pro">GitHub</a>
+      </div>
+    </nav>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">51 CMS signatures + AI builder fingerprints</p>
+        <h1>What built this website?</h1>
+        <p class="lead">Paste a URL. Get the CMS or store platform, the likely AI builder when a real fingerprint exists, and the evidence behind every verdict.</p>
+        <div class="hero-points">
+          <span>WordPress</span><span>Shopify</span><span>Big Cartel</span><span>Wix</span><span>Lovable</span><span>Claude</span><span>ChatGPT</span><span>v0</span><span>Bolt</span>
+        </div>
+      </div>
+      <section class="checker-card" aria-labelledby="checker-title">
+        <h2 id="checker-title">Check a website</h2>
+        <form id="check-form">
+          <label for="url-input">Website URL</label>
+          <div class="url-row">
+            <input id="url-input" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="example.com or https://example.com" required>
+            <button id="check-button" type="submit">Check site</button>
+          </div>
+          <p class="hint">Public pages only. Do not paste private, login or token URLs.</p>
+        </form>
+        <div class="samples" aria-label="Sample checks">
+          <span>Try:</span>
+          <button type="button" data-sample="https://seoexpert010.bigcartel.com/">Big Cartel store</button>
+          <button type="button" data-sample="https://wordpress.org/">WordPress.org</button>
+          <button type="button" data-sample="https://goblin-tales.openai.chatgpt.site/">ChatGPT Site</button>
+        </div>
+        <details id="paste-box">
+          <summary>Site blocked the fetch? Paste its HTML instead</summary>
+          <label for="html-input">Page HTML</label>
+          <textarea id="html-input" rows="7" spellcheck="false" placeholder="Paste the page source here. It is analyzed in your browser and never uploaded by this page."></textarea>
+          <button id="paste-button" type="button" class="secondary">Analyze pasted HTML</button>
+        </details>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="result" class="result" aria-live="polite"></section>
+
+    <section id="how" class="info-grid">
+      <article class="info-card">
+        <h2>Evidence, not vibes</h2>
+        <p>Generator tags, asset paths, hosting domains, badges, source comments and runtime markers are weighted separately. Open the evidence table and audit the verdict.</p>
+      </article>
+      <article class="info-card">
+        <h2>Honest AI detection</h2>
+        <p>Lovable, Bolt, v0, Durable, ChatGPT Sites and Claude artifacts leave direct fingerprints. Framer or Wix alone does not prove AI generation, so those are labelled builder-only.</p>
+      </article>
+      <article class="info-card">
+        <h2>Static page limit</h2>
+        <p>This web checker reads the HTML returned for the URL. A heavily JavaScript-rendered or bot-protected site may hide clues that the Chrome extension can see in the live page.</p>
+      </article>
+    </section>
+
+    <section class="privacy-note">
+      <h2>Privacy note</h2>
+      <p>GitHub Pages cannot fetch arbitrary websites directly because browsers block most cross-origin reads. The checker first tries a direct fetch, then public CORS proxies. A proxy can see the public URL you submit, so never submit private or token links. Pasted HTML stays in your browser. The Chrome extension runs locally and makes no network requests.</p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    <span>CMS Detector Pro v1.4.0 by Amir Hussain</span>
+    <span><a href="https://github.com/aamirtechs/cms-detector-pro">Source on GitHub</a> · <a href="privacy-policy.html">Privacy policy</a></span>
+  </footer>
+
+  <script src="src/signatures.js"></script>
+  <script src="src/health.js"></script>
+  <script src="src/detector.js"></script>
+  <script src="web/checker.js"></script>
+</body>
+</html>

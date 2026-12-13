@@ -14,7 +14,7 @@ global.CMS_SIGNATURES = require('./signatures.js');
 const health = require('./health.js');
 global.checkHealth = health.checkHealth;
 
-const { detectCMS, extractSiteIntel } = require('./detector.js');
+const { detectCMS, extractSiteIntel, detectAIBuilder, AI_TOOL_SIGNATURES } = require('./detector.js');
 const { parseHeaders } = require('./headers.js');
 const CMS_SIGNATURES = global.CMS_SIGNATURES;
 
@@ -43,6 +43,7 @@ function detectFromHtml(html, options) {
     generator: opts.generator !== undefined ? opts.generator : (genMatch ? genMatch[1] : ''),
     url: opts.url || '',
     title: opts.title || '',
+    headers: opts.headers || null,
     lastModified: opts.lastModified || null
   });
 }
@@ -60,6 +61,8 @@ module.exports = {
   detectFromHtml,
   detectFromHeaders,
   extractSiteIntel,
+  detectAIBuilder,
+  AI_TOOL_SIGNATURES,
   parseHeaders,
   CMS_SIGNATURES,
   VERSION_HEALTH: health.VERSION_HEALTH,

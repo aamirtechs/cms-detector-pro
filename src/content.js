@@ -7,7 +7,7 @@
     });
     // JS globals must be read in page context - inject a tiny probe.
     const wanted = [...new Set([...CMS_SIGNATURES.flatMap(s => s.globals || []),
-      "jQuery","React","Vue","ng","tailwind","gsap","gtag","dataLayer","fbq","hj","clarity","grecaptcha","__NEXT_DATA__","__NUXT__"])];
+      "jQuery","React","Vue","ng","tailwind","gsap","gtag","dataLayer","fbq","hj","clarity","grecaptcha","__NEXT_DATA__","__NUXT__","__bolt","__websim"])];
     const domHits = [];
     for (const sig of CMS_SIGNATURES) for (const sel of sig.dom || []) {
       try { if (document.querySelector(sel)) domHits.push(sel); } catch(e){}

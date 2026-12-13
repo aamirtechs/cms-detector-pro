@@ -24,6 +24,10 @@ function render(r) {
       <div class="muted small">${esc(r.url)}</div></div>
     </div>
     ${(r.health && r.health.length) ? `<div class="card"><h2 class="sec" style="margin-top:0">Version health</h2>${r.health.map(h=>`<div class="flag ${h.status}">${esc(h.note)}</div>`).join("")}</div>` : ""}
+    ${r.ai ? `<div class="card ai-report ${esc(r.ai.verdict)}"><h2 class="sec" style="margin-top:0">AI builder check</h2>
+      <p><b>${esc(r.ai.tool ? r.ai.tool.name : r.ai.label)}</b> <span class="chip">${esc(r.ai.confidence)}%</span></p>
+      <p class="muted">${esc(r.ai.tool ? r.ai.label + ". " : "")}${esc(r.ai.note)}</p>
+      ${r.ai.evidence?.length ? `<table><tr><th>Signal</th><th>Detail</th><th>Points</th></tr>${r.ai.evidence.map(e=>`<tr><td>${esc(e.type)}</td><td><code>${esc(e.detail)}</code></td><td>${esc(e.points)}</td></tr>`).join("")}</table>` : ""}</div>` : ""}
     <div class="grid">
       <div class="card"><h2 class="sec" style="margin-top:0">Server & platform</h2>
         ${serverRows.length ? `<table>${serverRows.map(([k,v])=>`<tr><td class="muted">${esc(k)}</td><td><b>${esc(v)}</b></td></tr>`).join("")}</table>` : `<p class="muted">No server details were exposed.</p>`}</div>
@@ -45,7 +49,7 @@ async function loadHistory() {
   el.innerHTML = hist.length ? hist.map(h => `<div class="hist-row">
       ${h.cmsSlug ? `<img src="../icons/cms/${h.cmsSlug}/32.png" alt="">` : `<img src="../icons/default/32.png" alt="">`}
       <span class="d">${esc(h.domain)}</span><span>${h.cmsName ? esc(h.cmsName) + (h.version ? " " + esc(h.version) : "") : "No CMS"}</span>
-      ${h.cmsName ? `<span class="chip">${h.confidence}%</span>` : ""}<span class="t">${fmt(h.ts)}</span></div>`).join("")
+      ${h.cmsName ? `<span class="chip">${h.confidence}%</span>` : ""}${h.aiTool ? `<span class="chip ai-chip">AI: ${esc(h.aiTool)} ${esc(h.aiConfidence || 0)}%</span>` : ""}<span class="t">${fmt(h.ts)}</span></div>`).join("")
     : `<p class="muted" style="margin:4px">No scans yet.</p>`;
 }
 (async () => {

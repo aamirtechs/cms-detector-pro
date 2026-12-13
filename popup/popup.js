@@ -1,7 +1,7 @@
 const app = document.getElementById("app");
 const heroEl = document.getElementById("hero");
 const subtitle = document.getElementById("subtitle");
-subtitle.textContent = CMS_SIGNATURES.length + " CMS signatures · evidence-based";
+subtitle.textContent = CMS_SIGNATURES.length + " CMS signatures · AI check · evidence-based";
 let current = null;
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
 const fmtDate = iso => { if (!iso) return "Not reported"; const d = new Date(iso); return isNaN(d) ? iso : d.toLocaleDateString(undefined,{year:"numeric",month:"short",day:"numeric"}); };
@@ -64,13 +64,20 @@ function render(r) {
     <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></button>`;
   const techAcc = r.technologies?.length ? accordion("acc-tech", ICONS.tech, "Technologies", r.technologies.length,
     `<div class="tags">${r.technologies.map(t=>`<span class="tag">${esc(t.name)}${t.version ? ` <small>v${esc(t.version)}</small>` : ""} <small>${esc(t.category)}</small></span>`).join("")}</div>`) : "";
+  const ai = r.ai || { verdict: "no_evidence", label: "No AI-builder fingerprint found", confidence: 0, tool: null, evidence: [], note: "Rescan to run the AI builder check." };
+  const aiHTML = `<section class="ai-card ${esc(ai.verdict)}">
+      <div class="ai-top"><span class="ai-badge">AI check</span><b>${esc(ai.confidence)}%</b></div>
+      <h3>${esc(ai.tool ? ai.tool.name : ai.label)}</h3>
+      <p>${esc(ai.tool ? ai.label + ". " : "")}${esc(ai.note)}</p></section>`;
+  const aiAcc = ai.evidence?.length ? accordion("acc-ai", ICONS.tech, "AI evidence", ai.evidence.length,
+    `<ul>${ai.evidence.map(e=>`<li><b>${esc(e.type)}:</b> <code>${esc(e.detail)}</code> <small>${esc(e.points)} pts</small></li>`).join("")}</ul>`) : "";
   if (!d) {
     heroEl.innerHTML = `<div class="hero-empty"><img src="../icons/default/48.png"><h2>No CMS detected</h2>
       <p>None of the ${CMS_SIGNATURES.length} signatures matched strongly enough.<br>Hand-coded, static, or hiding its fingerprints.</p></div>`;
-    app.innerHTML = `${stats}${facts}
+    app.innerHTML = `${aiHTML}${stats}${facts}
       ${accordion("acc-weak", ICONS.cand, "Weak signals", r.candidates?.length || 0,
         r.candidates?.length ? r.candidates.map(c=>`<div class="cand"><span>${esc(c.name)}</span><b>${c.score} pts</b></div>`).join("") : "")}
-      ${techAcc}`;
+      ${aiAcc}${techAcc}`;
     wireAccordions(); wireReport(); return;
   }
   const label = d.confidence >= 85 ? "High confidence" : d.confidence >= 55 ? "Likely match" : "Possible match";
@@ -87,11 +94,11 @@ function render(r) {
   app.innerHTML = `
     <div class="score-card">${ring(d.confidence, d.color)}<div><div class="lbl">${label}</div>
       <div class="sub">Verified by ${d.evidence.length} independent signal${d.evidence.length > 1 ? "s" : ""}. Open Evidence to audit every one.</div></div></div>
-    ${migHTML}${stats}${facts}${healthHTML}
+    ${migHTML}${aiHTML}${stats}${facts}${healthHTML}
     ${accordion("acc-ev", ICONS.ev, "Evidence", d.evidence.length,
       `<ul>${d.evidence.map(e=>`<li><b>${esc(e.type)}:</b> <code>${esc(e.detail)}</code> <small>+${e.points}</small></li>`).join("")}</ul>`)}
     ${accordion("acc-pl", ICONS.pl, "Plugins & extensions", (r.plugins?.length || 0) + (r.theme ? 1 : 0), pluginHTML)}
-    ${techAcc}
+    ${aiAcc}${techAcc}
     ${accordion("acc-cand", ICONS.cand, "Other candidates", Math.max(0, (r.candidates?.length || 1) - 1),
       (r.candidates||[]).filter(c=>c.slug !== d.slug).map(c=>`<div class="cand"><span>${esc(c.name)}</span><b>${c.score} pts</b></div>`).join(""))}`;
   wireAccordions(); wireReport(); animateRing();
@@ -115,8 +122,10 @@ document.getElementById("rescan").onclick = async () => {
 document.getElementById("copy").onclick = async (ev) => {
   if (!current) return;
   const d = current.detected;
+  const aiLine = current.ai ? `AI check: ${current.ai.tool ? current.ai.tool.name + " - " : ""}${current.ai.label} (${current.ai.confidence}%)` : null;
   const lines = d ? [
     `CMS: ${d.name}${d.version ? " " + d.version : ""} (${d.confidence}% confidence)`,
+    aiLine,
     `Website: ${current.url}`,
     current.theme ? `Theme: ${current.theme}` : null,
     current.plugins?.length ? `Plugins/extensions (${current.plugins.length}): ${current.plugins.map(x=>x.name + (x.version ? " " + x.version : "")).join(", ")}` : null,
@@ -124,7 +133,7 @@ document.getElementById("copy").onclick = async (ev) => {
     `Page last updated: ${parseLM(current.lastModified) || "Not reported"}`,
     `Scanned: ${fmtDate(current.detectedAt)}`,
     `Evidence:`, ...d.evidence.map(e=>`- ${e.type}: ${e.detail}`)
-  ] : [`No CMS detected`, current.url];
+  ] : [`No CMS detected`, aiLine, current.url];
   await navigator.clipboard.writeText(lines.filter(Boolean).join("\n"));
   const btn = ev.currentTarget; const old = btn.innerHTML;
   btn.innerHTML = "Copied ✓"; setTimeout(() => btn.innerHTML = old, 1500);

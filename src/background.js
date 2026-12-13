@@ -26,6 +26,8 @@ function mergeHeaders(result, tabId) {
   if (!parsed) return result;
   result.serverInfo = parsed.serverInfo;
   result.headerSignals = parsed.signals;
+  const headerAI = detectAIBuilder({ url: result.url, generator: parsed.serverInfo.generatorHeader || "", headers: parsed.headers, html: "", assets: [] });
+  if (headerAI.confidence > ((result.ai && result.ai.confidence) || 0)) result.ai = headerAI;
   const bySlug = {};
   for (const s of parsed.signals) bySlug[s.slug] = s;
   // PHP health flag from X-Powered-By
@@ -46,7 +48,7 @@ function mergeHeaders(result, tabId) {
     const strong = parsed.signals.find(s => s.points >= 45);
     if (strong) {
       const sig = CMS_SIGNATURES.find(x => x.slug === strong.slug);
-      if (sig) result.detected = { slug: sig.slug, name: sig.name, category: sig.category, color: sig.color,
+      if (sig) result.detected = { slug: sig.slug, name: sig.name, category: sig.category, color: sig.color, initials: sig.initials,
         score: strong.points, confidence: Math.min(99, strong.points), version: strong.version || null,
         evidence: [{ type: strong.type, detail: strong.detail, points: strong.points }] };
     }
@@ -66,7 +68,9 @@ async function recordHistory(result) {
   result.previousScan = prev ? { cmsName: prev.cmsName, ts: prev.ts } : null;
   const entry = { domain: result.domain, url: result.url, cmsSlug: result.detected ? result.detected.slug : null,
     cmsName: result.detected ? result.detected.name : null, version: result.detected ? result.detected.version : null,
-    confidence: result.detected ? result.detected.confidence : 0, ts: result.detectedAt };
+    confidence: result.detected ? result.detected.confidence : 0,
+    aiVerdict: result.ai ? result.ai.verdict : null, aiTool: result.ai && result.ai.tool ? result.ai.tool.name : null,
+    aiConfidence: result.ai ? result.ai.confidence : 0, ts: result.detectedAt };
   const rest = history.filter(h => h.domain !== result.domain);
   await chrome.storage.local.set({ [HISTORY_KEY]: [entry, ...rest].slice(0, HISTORY_MAX) });
   return result;

@@ -27,7 +27,7 @@
       "run_at": "document_idle"
     }
   ],
-  "description": "Detect the CMS behind any website: WordPress, Shopify, Wix, Drupal, Joomla, Magento and 44 more, with evidence and confidence.",
+  "description": "Detect the CMS and AI builder behind any website: WordPress, Shopify, Big Cartel, Wix, Lovable, Claude, ChatGPT and more, with evidence.",
   "host_permissions": [
     "<all_urls>"
   ],
@@ -46,5 +46,5 @@
     "tabs",
     "webRequest"
   ],
-  "version": "1.3.0"
+  "version": "1.4.0"
 }

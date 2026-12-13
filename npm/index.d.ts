@@ -9,6 +9,7 @@ export interface CmsMatch {
   name: string;
   category: string;
   color: string;
+  initials?: string;
   score: number;
   confidence: number;
   version: string | null;
@@ -34,6 +35,40 @@ export interface HealthFlag {
   note: string;
 }
 
+export interface AiToolRef {
+  slug: string;
+  name: string;
+}
+
+export interface AiCandidate extends AiToolRef {
+  builderOnly: boolean;
+  score: number;
+  confidence: number;
+  evidence: Evidence[];
+}
+
+export interface AiResult {
+  verdict: 'confirmed' | 'likely' | 'possible' | 'builder_only' | 'no_evidence';
+  label: string;
+  confidence: number;
+  tool: AiToolRef | null;
+  evidence: Evidence[];
+  candidates: AiCandidate[];
+  note: string;
+}
+
+export interface AiToolSignature {
+  slug: string;
+  name: string;
+  builderOnly?: boolean;
+  aliases?: string[];
+  hosts?: Array<[number, RegExp, string]>;
+  generator?: Array<[number, RegExp, string]>;
+  assets?: Array<[number, RegExp, string]>;
+  html?: Array<[number, RegExp, string]>;
+  globals?: Array<[number, string, string]>;
+}
+
 export interface Snapshot {
   html?: string;
   assets?: string[];
@@ -43,6 +78,7 @@ export interface Snapshot {
   generator?: string;
   url?: string;
   title?: string;
+  headers?: HeaderInput[] | Record<string, string> | null;
   lastModified?: string | null;
 }
 
@@ -57,6 +93,7 @@ export interface DetectResult {
   plugins: PluginInfo[];
   theme: string | null;
   technologies: TechnologyInfo[];
+  ai: AiResult;
   lastModified: string | null;
   health: HealthFlag[];
   serverInfo: unknown;
@@ -121,10 +158,11 @@ export interface DetectFromHtmlOptions {
   globals?: string[];
   cookies?: string[];
   domHits?: string[];
+  headers?: HeaderInput[] | Record<string, string> | null;
   lastModified?: string | null;
 }
 
-/** Score a page snapshot against the Top 50 CMS signatures. */
+/** Score a page snapshot against the 51 CMS signatures. */
 export declare function detectCMS(snapshot: Snapshot): DetectResult;
 
 /** Detect a CMS from a raw HTML string. Convenience wrapper over detectCMS. */
@@ -132,6 +170,9 @@ export declare function detectFromHtml(html: string, options?: DetectFromHtmlOpt
 
 /** Analyse HTTP response headers. Convenience wrapper over parseHeaders. */
 export declare function detectFromHeaders(headerArray: HeaderInput[]): ParsedHeaders;
+
+/** Detect direct AI-builder fingerprints and weak AI scaffold clues. */
+export declare function detectAIBuilder(snapshot: Snapshot): AiResult;
 
 /** Extract plugins, theme and technologies from a page snapshot. */
 export declare function extractSiteIntel(snapshot: Snapshot, detectedSlug?: string): SiteIntel;
@@ -146,6 +187,7 @@ export declare function checkHealth(key: string, version: string): HealthFlag | 
 export declare function cmpVer(a: string, b: string): number;
 
 export declare const CMS_SIGNATURES: Signature[];
+export declare const AI_TOOL_SIGNATURES: AiToolSignature[];
 export declare const VERSION_HEALTH: Record<string, { label: string; min: string; eolBelow?: string }>;
 
 declare const api: {
@@ -153,6 +195,8 @@ declare const api: {
   detectFromHtml: typeof detectFromHtml;
   detectFromHeaders: typeof detectFromHeaders;
   extractSiteIntel: typeof extractSiteIntel;
+  detectAIBuilder: typeof detectAIBuilder;
+  AI_TOOL_SIGNATURES: typeof AI_TOOL_SIGNATURES;
   parseHeaders: typeof parseHeaders;
   CMS_SIGNATURES: typeof CMS_SIGNATURES;
   VERSION_HEALTH: typeof VERSION_HEALTH;

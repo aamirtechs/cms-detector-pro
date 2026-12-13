@@ -1,6 +1,8 @@
 # cms-detector
 
-Detect the CMS behind a website from its HTML, page snapshot and HTTP response headers. Top 50 CMS signatures, weighted scoring, zero dependencies, runs locally in Node.
+Detect the CMS and AI builder behind a website from its HTML, page snapshot and HTTP response headers. 51 CMS signatures, AI-builder fingerprints, weighted scoring, zero dependencies, runs locally in Node.
+
+Web checker: https://aamirtechs.github.io/cms-detector-pro/
 
 This is the detector engine behind the [CMS Detector Pro Chrome extension](https://github.com/aamirtechs/cms-detector-pro), packaged for direct use in apps, crawlers, audits and pipelines. The extension source lives in the same repository, and this package lives under `npm/` there.
 
@@ -25,19 +27,21 @@ npm install cms-detector
 CommonJS:
 
 ```js
-const { detectCMS, detectFromHtml, parseHeaders } = require('cms-detector');
+const { detectCMS, detectFromHtml, detectAIBuilder, parseHeaders } = require('cms-detector');
 
 const result = detectFromHtml('<meta name="generator" content="WordPress 6.7.2">'
   + '<link href="https://example.com/wp-content/themes/flavour/style.css">');
 
 console.log(result.detected);
 // { slug: 'wordpress', name: 'WordPress', version: '6.7.2', score: 107, confidence: 99, evidence: [...] }
+console.log(result.ai);
+// { verdict: 'no_evidence', confidence: 0, tool: null, evidence: [], note: '...' }
 ```
 
 ES modules work too:
 
 ```js
-import { detectCMS, detectFromHtml, parseHeaders } from 'cms-detector';
+import { detectCMS, detectFromHtml, detectAIBuilder, parseHeaders } from 'cms-detector';
 ```
 
 For full control, build the snapshot yourself. That is how the extension calls the engine, and it is the most accurate route because it can include JS globals, cookie names and DOM hits collected from the live page:
@@ -88,11 +92,15 @@ A CMS needs at least 30 points to be reported. The result lists every signal tha
 
 ### detectCMS(snapshot)
 
-Scores a snapshot and returns the full result: `detected` (the winning match or null), `addons`, `candidates` (top 5), `plugins`, `theme`, `technologies`, `health` (version flags), `domain`, `generator` and `detectedAt`. A snapshot is `{ html, assets, globals, cookies, domHits, generator, url, title, lastModified }`, and every field is optional.
+Scores a snapshot and returns the full result: `detected` (the winning match or null), `addons`, `candidates` (top 5), `plugins`, `theme`, `technologies`, `ai` (AI builder verdict), `health` (version flags), `domain`, `generator` and `detectedAt`. A snapshot is `{ html, assets, globals, cookies, domHits, generator, url, title, lastModified }`, and every field is optional.
 
 ### detectFromHtml(html, options?)
 
 Convenience wrapper over `detectCMS`. Extracts asset URLs from `src` and `href` attributes and reads the generator meta tag. Pass `options` to add `url`, `title`, `globals`, `cookies`, `domHits` or an explicit `generator`.
+
+### detectAIBuilder(snapshot)
+
+Checks direct AI-builder fingerprints for Muse, Claude, ChatGPT Sites, Lovable, Bolt.new, v0, Durable, Gamma, Websim and Replit, plus explicit attribution for Cursor, Windsurf, Copilot, Codex, Gemini and similar tools. Returns `confirmed`, `likely`, `possible`, `builder_only` or `no_evidence`. Framer, Wix, Webflow and similar platforms are builder-only unless the page explicitly names their AI feature, because their normal fingerprint also appears on hand-built sites.
 
 ### parseHeaders(headerArray) and detectFromHeaders(headerArray)
 
@@ -106,13 +114,13 @@ Returns `{ plugins, theme, technologies }` found in the snapshot assets and HTML
 
 `checkHealth` compares a detected version against the bundled reference of recommended minimums and known end-of-life lines, returning an `eol`, `outdated` or `current` flag, or null when the key or version is unknown. Current means at or above the bundled minimum. It is not a live check against the vendor's newest release.
 
-### CMS_SIGNATURES and VERSION_HEALTH
+### CMS_SIGNATURES, AI_TOOL_SIGNATURES and VERSION_HEALTH
 
-The raw Top 50 signature database and the version health reference, exported for inspection and reuse.
+The raw 51-platform signature database and AI builder fingerprints and the version health reference, exported for inspection and reuse.
 
 ## Covered platforms
 
-WordPress, Shopify, Wix, Squarespace, Joomla, Drupal, Adobe Commerce (Magento), Webflow, Ghost, Blogger, PrestaShop, OpenCart, WooCommerce, TYPO3, HubSpot CMS, Weebly, BigCommerce, Duda, GoDaddy Website Builder, Jimdo, Framer, Craft CMS, Umbraco, Sitecore, ProcessWire, Concrete CMS, MODX, Silverstripe, Grav, October CMS, ExpressionEngine, Kentico, Moodle, MediaWiki, Discourse, phpBB, XenForo, Tilda, Carrd, Substack, Contentful, Strapi, Sanity, WordPress.com, 1C-Bitrix, Liferay, dotCMS, Textpattern, DokuWiki and vBulletin.
+WordPress, Shopify, Wix, Squarespace, Joomla, Drupal, Adobe Commerce (Magento), Webflow, Ghost, Blogger, PrestaShop, OpenCart, WooCommerce, TYPO3, HubSpot CMS, Weebly, BigCommerce, Big Cartel, Duda, GoDaddy Website Builder, Jimdo, Framer, Craft CMS, Umbraco, Sitecore, ProcessWire, Concrete CMS, MODX, Silverstripe, Grav, October CMS, ExpressionEngine, Kentico, Moodle, MediaWiki, Discourse, phpBB, XenForo, Tilda, Carrd, Substack, Contentful, Strapi, Sanity, WordPress.com, 1C-Bitrix, Liferay, dotCMS, Textpattern, DokuWiki and vBulletin.
 
 ## Files
 

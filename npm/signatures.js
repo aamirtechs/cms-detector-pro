@@ -1,4 +1,4 @@
-/* CMS Detector Pro - signatures for Top 50 CMS. Shared by content script, popup and service worker. */
+/* CMS Detector Pro - signatures for 51 CMS and store platforms. Shared by content script, popup and service worker. */
 const CMS_SIGNATURES = [
  {
   "slug": "wordpress",
@@ -433,6 +433,35 @@ const CMS_SIGNATURES = [
    "SHOP_SESSION_TOKEN"
   ],
   "dom": []
+ },
+ {
+  "slug": "bigcartel",
+  "name": "Big Cartel",
+  "color": "#10100B",
+  "initials": "BC",
+  "category": "E-commerce",
+  "generator": "Big\\s*Cartel",
+  "html": [
+   "Served from Big Cartel Storefront",
+   "Big Cartel generated (meta|link|structured data)",
+   "window\\.bigcartel\\s*=",
+   "stats\\d*\\.bigcartel\\.com",
+   "Powered by Big Cartel"
+  ],
+  "assets": [
+   "(assets|cache\\d*|my|stats\\d*)\\.bigcartel\\.com",
+   "/theme_stylesheets/",
+   "/theme_assets/"
+  ],
+  "globals": [
+   "bigcartel",
+   "_bcaq"
+  ],
+  "cookies": [],
+  "dom": [
+   "link[href*='/theme_stylesheets/']",
+   "meta[name='generator'][content*='Big Cartel']"
+  ]
  },
  {
   "slug": "duda",

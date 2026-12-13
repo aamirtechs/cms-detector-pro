@@ -122,10 +122,10 @@ test('plain HTML with no CMS fingerprints returns no match', () => {
   assert.strictEqual(fromHtml.detected, null);
 });
 
-test('signature database covers the Top 50 CMS', () => {
-  assert.strictEqual(lib.CMS_SIGNATURES.length, 50);
+test('signature database covers 51 CMS and store platforms', () => {
+  assert.strictEqual(lib.CMS_SIGNATURES.length, 51);
   const slugs = lib.CMS_SIGNATURES.map((s) => s.slug);
-  ['wordpress', 'shopify', 'wix', 'squarespace', 'joomla', 'drupal', 'magento'].forEach((slug) => {
+  ['wordpress', 'shopify', 'wix', 'squarespace', 'joomla', 'drupal', 'magento', 'bigcartel'].forEach((slug) => {
     assert.ok(slugs.includes(slug), slug + ' signature present');
   });
 });
@@ -166,6 +166,27 @@ test('extractSiteIntel finds WordPress plugins, theme and technologies', () => {
   assert.ok(intel.plugins.some((p) => p.name === 'WooCommerce'));
   assert.strictEqual(intel.theme, 'Flavour');
   assert.ok(intel.technologies.some((t) => t.name === 'jQuery'));
+});
+
+test('Big Cartel detected from generator, theme path and runtime global', () => {
+  const result = lib.detectFromHtml(
+    '<meta name="generator" content="Big Cartel"><meta name="theme_name" content="Cosmos">'
+    + '<link href="/theme_stylesheets/123/456/theme.css">'
+    + '<script>window.bigcartel = {};</script>',
+    { url: 'https://example.bigcartel.com/', globals: ['bigcartel'] }
+  );
+  assert.strictEqual(slugOf(result), 'bigcartel');
+  assert.strictEqual(result.theme, 'Cosmos');
+});
+
+test('AI builder fingerprints identify the tool without overclaiming', () => {
+  const lovable = lib.detectAIBuilder({ url: 'https://example.com/', html: '<img src="/lovable-uploads/hero.png">', assets: ['/lovable-uploads/hero.png'] });
+  assert.strictEqual(lovable.verdict, 'confirmed');
+  assert.strictEqual(lovable.tool.slug, 'lovable');
+  const framer = lib.detectAIBuilder({ url: 'https://example.framer.website/', generator: 'Framer', html: '<div data-framer-name="Hero"></div>' });
+  assert.strictEqual(framer.verdict, 'builder_only');
+  const plain = lib.detectAIBuilder({ url: 'https://example.com/', html: '<h1>Bakery</h1>' });
+  assert.strictEqual(plain.verdict, 'no_evidence');
 });
 
 console.log('\nAll ' + passed + ' tests passed.');

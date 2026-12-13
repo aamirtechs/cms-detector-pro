@@ -1,11 +1,13 @@
-# CMS Detector Pro - Chrome Extension (Manifest V3) - v1.3.0
+# CMS Detector Pro - Chrome Extension (Manifest V3) - v1.4.0
 
-Detects the CMS behind any website for the **Top 50 CMS** and shows it two ways:
+Detects the CMS behind any website across **51 CMS and store platforms**, checks for **AI builder fingerprints**, and shows it two ways:
 1. **The toolbar icon changes** to the detected CMS's icon automatically on every page (per tab).
 2. **Click the icon** for the premium popup: a hero card with the CMS's icon, name, version and
    category, a **circular confidence ring**, and site facts (domain, page last-updated date, scan time).
-   Evidence, Other candidates, Plugins & extensions and Technologies sit in **collapsible sections**
+   Evidence, AI evidence, Other candidates, Plugins & extensions and Technologies sit in **collapsible sections**
    that open only when clicked.
+
+**Web checker:** paste any public website URL at https://aamirtechs.github.io/cms-detector-pro/ to run the same engine in your browser. If a site blocks the fetch, paste its HTML instead.
 
 ## Install (unpacked)
 1. Unzip, open `chrome://extensions` (Edge: `edge://extensions`)
@@ -36,24 +38,25 @@ necessarily weaker, and the confidence score reflects that.
 asset paths, proxied CDN) can defeat any detector, including Wappalyzer/BuiltWith. This extension
 reports "No CMS detected" rather than guessing - accuracy over false positives.
 
-## Top 50 covered
+## 51 platforms covered
 WordPress, Shopify, Wix, Squarespace, Joomla, Drupal, Adobe Commerce (Magento), Webflow, Ghost,
-Blogger, PrestaShop, OpenCart, WooCommerce, TYPO3, HubSpot CMS, Weebly, BigCommerce, Duda,
+Blogger, PrestaShop, OpenCart, WooCommerce, TYPO3, HubSpot CMS, Weebly, BigCommerce, Big Cartel, Duda,
 GoDaddy Builder, Jimdo, Framer, Craft CMS, Umbraco, Sitecore, ProcessWire, Concrete CMS, MODX,
 Silverstripe, Grav, October CMS, ExpressionEngine, Kentico, Moodle, MediaWiki, Discourse, phpBB,
 XenForo, Tilda, Carrd, Substack, Contentful, Strapi, Sanity, WordPress.com, 1C-Bitrix, Liferay,
 dotCMS, Textpattern, DokuWiki, vBulletin.
 
-Icons are clean branded letter-marks in each CMS's brand colour, generated for all 50 (16/32/48/128px).
+Icons are clean branded letter-marks in each CMS's brand colour, generated for all 51 (16/32/48/128px).
 
 ## Files
 - `manifest.json` - MV3 manifest
-- `src/signatures.js` - Top-50 signature database (edit/add CMS here)
+- `src/signatures.js` - 51-platform signature database (edit/add CMS here)
 - `src/detector.js` - weighted scoring engine
 - `src/content.js` - page snapshot collector (incl. page-context JS-global probe)
 - `src/background.js` - per-tab toolbar icon switching
 - `popup/` - popup UI
-- `tests/test-detector.js` - fixture tests: `node tests/test-detector.js`
+- `index.html` + `web/` - GitHub Pages URL checker
+- `tests/` - fixture tests, including `node tests/test-v14.js` for Big Cartel and AI detection
 
 ## New in v1.1.0
 - Premium gradient app icon (magnifier mark) and gradient CMS tiles
@@ -85,6 +88,12 @@ Icons are clean branded letter-marks in each CMS's brand colour, generated for a
 - **Scan history + migration detection:** the last 50 scanned sites are stored locally (in your browser
   only). Re-scanning a site whose CMS changed shows "Stack changed: Old → New" in the popup and report.
 
+## New in v1.4.0 - Big Cartel, AI builder check and web URL checker
+- **Big Cartel detection:** generator tag, `window.bigcartel`, theme stylesheet paths, Big Cartel asset hosts, stats marker and theme name extraction.
+- **AI builder check:** direct fingerprints for Muse, Claude, ChatGPT Sites, Lovable, Bolt.new, v0, Durable, Gamma, Websim and Replit, plus explicit attribution for tools such as Cursor, Windsurf, Copilot, Codex and Gemini.
+- **Honest confidence:** Framer, Wix, Webflow and similar AI-capable builders are labelled builder-only unless the page explicitly names their AI feature. Generic scaffold clues can only reach "possible".
+- **GitHub Pages checker:** paste a public URL at https://aamirtechs.github.io/cms-detector-pro/ and get CMS, AI, evidence, technologies, plugins and JSON export. Static fetching uses a direct request first, then public CORS proxies when the browser blocks the read. Pasted HTML stays in the browser.
+
 ## Privacy
 
 CMS Detector Pro collects no personal data and makes no network requests. Detection runs locally in the browser; the only storage is a per-tab result for the session and a scan history of the last 50 sites kept on your own device, clearable from the report page. Full policy: [PRIVACY.md](PRIVACY.md) or https://aamirtechs.github.io/cms-detector-pro/privacy-policy.html
@@ -98,12 +107,13 @@ npm install cms-detector
 ```
 
 ```js
-const { detectFromHtml, detectCMS, parseHeaders } = require('cms-detector');
+const { detectFromHtml, detectCMS, detectAIBuilder, parseHeaders } = require('cms-detector');
 
 const result = detectFromHtml('<meta name="generator" content="WordPress 6.7.2">'
   + '<link href="https://example.com/wp-content/themes/flavour/style.css">');
 console.log(result.detected.slug); // 'wordpress'
 console.log(result.detected.version); // '6.7.2'
+console.log(result.ai.verdict); // 'no_evidence', 'possible', 'likely', 'confirmed' or 'builder_only'
 ```
 
 See `npm/README.md` for the full API: `detectCMS` for snapshot based detection, `detectFromHtml` for raw HTML, and `parseHeaders` for HTTP response header analysis. Run its tests with `npm test` inside the `npm/` folder.
